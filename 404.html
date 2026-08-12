@@ -14,6 +14,8 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/assets/style.css">
   <style>
+    .skip-link{position:absolute;top:0;left:1rem;z-index:1000;padding:.75rem 1rem;background:#fff;color:#111827;border-radius:0 0 .5rem .5rem;transform:translateY(-120%);transition:transform .15s}
+    .skip-link:focus{transform:translateY(0)}
     .error-page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;background:radial-gradient(ellipse at 50% 0%,rgba(99,102,241,.15) 0%,transparent 70%)}
     .error-code{font-size:clamp(6rem,20vw,12rem);font-weight:900;line-height:1;background:linear-gradient(135deg,#6366f1 0%,#a855f7 50%,#ec4899 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.5rem;letter-spacing:-.05em}
     .error-icon{font-size:3rem;margin-bottom:1.5rem;opacity:.8}
@@ -24,21 +26,24 @@
     .btn-primary:hover{opacity:.9;transform:translateY(-1px)}
     .btn-secondary{display:inline-flex;align-items:center;gap:.5rem;background:rgba(99,102,241,.1);color:#a5b4fc;font-weight:600;padding:.75rem 1.75rem;border-radius:.625rem;text-decoration:none;font-size:1rem;border:1px solid rgba(99,102,241,.3);transition:background .2s,transform .2s}
     .btn-secondary:hover{background:rgba(99,102,241,.2);transform:translateY(-1px)}
+    .btn-primary:focus-visible,.btn-secondary:focus-visible,.helpful-link:focus-visible,.nav a:focus-visible,.footer a:focus-visible{outline:3px solid #f8fafc;outline-offset:4px}
     .helpful-links{margin-top:4rem;padding-top:2rem;border-top:1px solid rgba(99,102,241,.15);width:100%;max-width:600px}
-    .helpful-links h3{color:#64748b;font-size:.875rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.25rem}
-    .helpful-links-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.75rem}
+    .helpful-links h2{color:#94a3b8;font-size:.875rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.25rem}
+    .helpful-links-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.75rem;list-style:none;margin:0;padding:0}
     .helpful-link{display:flex;flex-direction:column;align-items:center;gap:.375rem;padding:1rem .75rem;background:rgba(15,23,42,.5);border:1px solid rgba(99,102,241,.1);border-radius:.75rem;text-decoration:none;transition:border-color .2s,background .2s}
     .helpful-link:hover{border-color:rgba(99,102,241,.4);background:rgba(99,102,241,.08)}
     .helpful-link-icon{font-size:1.5rem}
     .helpful-link-label{font-size:.8125rem;color:#94a3b8;font-weight:500}
     @media(max-width:480px){.error-actions{flex-direction:column;width:100%}.btn-primary,.btn-secondary{justify-content:center;width:100%}}
+    @media(prefers-reduced-motion:reduce){.skip-link,.btn-primary,.btn-secondary,.helpful-link{transition:none}.btn-primary:hover,.btn-secondary:hover{transform:none}}
   </style>
 </head>
 <body>
-  <nav class="nav">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <nav class="nav" aria-label="Primary navigation">
     <div class="nav-container">
       <a href="/" class="nav-logo">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
           <polygon points="14,2 26,8 26,20 14,26 2,20 2,8" fill="url(#ng)" opacity="0.9"/>
           <path d="M9 14 C9 11 11 9 14 9 C17 9 19 11 19 14" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
           <circle cx="17" cy="16.5" r="1.5" fill="#fff"/>
@@ -54,32 +59,32 @@
       </div>
     </div>
   </nav>
-  <main class="error-page">
-    <div class="error-icon">&#x1F99E;</div>
-    <div class="error-code">404</div>
+  <main class="error-page" id="main-content" tabindex="-1">
+    <div class="error-icon" aria-hidden="true">&#x1F99E;</div>
+    <div class="error-code" aria-hidden="true">404</div>
     <h1 class="error-title">Page Not Found</h1>
     <p class="error-message">This page has gone the way of a molting lobster - it shed its shell and disappeared. Let's get you back to something that actually exists.</p>
     <div class="error-actions">
-      <a href="/" class="btn-primary">&#x2302; Back to Home</a>
-      <a href="/docs.html" class="btn-secondary">&#x1F4DA; View Docs</a>
+      <a href="/" class="btn-primary"><span aria-hidden="true">&#x2302;</span> Back to Home</a>
+      <a href="/docs.html" class="btn-secondary"><span aria-hidden="true">&#x1F4DA;</span> View Docs</a>
     </div>
-    <div class="helpful-links">
-      <h3>Popular Pages</h3>
-      <div class="helpful-links-grid">
-        <a href="/" class="helpful-link"><span class="helpful-link-icon">&#x1F3E0;</span><span class="helpful-link-label">Home</span></a>
-        <a href="/pricing.html" class="helpful-link"><span class="helpful-link-icon">&#x1F48E;</span><span class="helpful-link-label">Pricing</span></a>
-        <a href="/blog.html" class="helpful-link"><span class="helpful-link-icon">&#x1F4DD;</span><span class="helpful-link-label">Blog</span></a>
-        <a href="/docs.html" class="helpful-link"><span class="helpful-link-icon">&#x1F4DA;</span><span class="helpful-link-label">Docs</span></a>
-        <a href="/about.html" class="helpful-link"><span class="helpful-link-icon">&#x1F44B;</span><span class="helpful-link-label">About</span></a>
-        <a href="/contact.html" class="helpful-link"><span class="helpful-link-icon">&#x2709;</span><span class="helpful-link-label">Contact</span></a>
-      </div>
-    </div>
+    <nav class="helpful-links" aria-labelledby="popular-pages-heading">
+      <h2 id="popular-pages-heading">Popular Pages</h2>
+      <ul class="helpful-links-grid">
+        <li><a href="/" class="helpful-link"><span class="helpful-link-icon" aria-hidden="true">&#x1F3E0;</span><span class="helpful-link-label">Home</span></a></li>
+        <li><a href="/pricing.html" class="helpful-link"><span class="helpful-link-icon" aria-hidden="true">&#x1F48E;</span><span class="helpful-link-label">Pricing</span></a></li>
+        <li><a href="/blog.html" class="helpful-link"><span class="helpful-link-icon" aria-hidden="true">&#x1F4DD;</span><span class="helpful-link-label">Blog</span></a></li>
+        <li><a href="/docs.html" class="helpful-link"><span class="helpful-link-icon" aria-hidden="true">&#x1F4DA;</span><span class="helpful-link-label">Docs</span></a></li>
+        <li><a href="/about.html" class="helpful-link"><span class="helpful-link-icon" aria-hidden="true">&#x1F44B;</span><span class="helpful-link-label">About</span></a></li>
+        <li><a href="/contact.html" class="helpful-link"><span class="helpful-link-icon" aria-hidden="true">&#x2709;</span><span class="helpful-link-label">Contact</span></a></li>
+      </ul>
+    </nav>
   </main>
   <footer class="footer">
     <div class="footer-container">
       <div class="footer-brand">
         <a href="/" class="nav-logo">
-          <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
             <polygon points="14,2 26,8 26,20 14,26 2,20 2,8" fill="url(#fg)" opacity="0.9"/>
             <path d="M9 14 C9 11 11 9 14 9 C17 9 19 11 19 14" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
             <defs><linearGradient id="fg" x1="0" y1="0" x2="28" y2="28"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#a855f7"/></linearGradient></defs>
